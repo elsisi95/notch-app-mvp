@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.example.lintel'
+  ↪︎Find: Descendants matching type Window
+    ↪︎Find: Elements matching predicate '"Full Screen Probe" IN identifiers'
