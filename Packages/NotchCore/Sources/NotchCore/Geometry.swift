@@ -29,8 +29,9 @@ public struct ScreenInfo: Equatable, Hashable {
 }
 
 public enum NotchGeometry {
-    /// Collapsed size used on displays without a notch.
-    public static let pillSize = CGSize(width: 180, height: 24)
+    /// Collapsed size used on displays without a notch: a thin lip at the top edge, so it
+    /// never hides menu bar items. The pointer stops at the screen edge, so it is easy to hit.
+    public static let pillSize = CGSize(width: 200, height: 6)
     /// Expanded content size below the notch.
     public static let expandedContentSize = CGSize(width: 580, height: 132)
     public static let screenMargin: CGFloat = 8

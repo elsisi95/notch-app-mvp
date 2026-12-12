@@ -9,12 +9,12 @@ struct NotchRootView: View {
     @ObservedObject var shelf: ShelfController
 
     private var size: CGSize { model.isOpen ? model.expandedSize : model.collapsedSize }
-    private var cornerRadius: CGFloat { model.isOpen ? 24 : (model.hasNotch ? 10 : 12) }
+    private var cornerRadius: CGFloat { model.isOpen ? 24 : (model.hasNotch ? 10 : 3) }
 
     var body: some View {
         ZStack(alignment: .top) {
             PanelShape(radius: cornerRadius)
-                .fill(Color.black)
+                .fill(Color.black.opacity(model.isOpen || model.hasNotch ? 1 : 0.75))
                 .overlay(
                     PanelShape(radius: cornerRadius)
                         .stroke(Color.accentColor.opacity(model.isDropTargeted ? 0.9 : 0), lineWidth: 2)

@@ -43,14 +43,33 @@ jobs:
             -project Lintel.xcodeproj -scheme Lintel \
             -destination 'platform=macOS' \
             -resultBundlePath build/Tests.xcresult \
+            -derivedDataPath build/DerivedData \
             > build/xcodebuild.log 2>&1
           status=$?
           grep -E "error:|warning: .*(deprecated|never|unused)|Test Case .*(passed|failed)|Executed|\*\* TEST" build/xcodebuild.log | tail -150
           exit $status
 
+      - name: Idle CPU, memory and leaks
+        if: success() || failure()
+        run: |
+          APP=$(find build/DerivedData/Build/Products/Debug -maxdepth 1 -name Lintel.app | head -1)
+          [ -n "$APP" ] || { echo "app not built"; exit 1; }
+          scripts/measure.sh "$APP" build/screenshots
+
+      - name: Release build and entitlements
+        if: success() || failure()
+        run: |
+          xcodebuild build -project Lintel.xcodeproj -scheme Lintel -configuration Release \
+            -derivedDataPath build/DerivedData > build/release.log 2>&1 || { tail -40 build/release.log; exit 1; }
+          REL=build/DerivedData/Build/Products/Release/Lintel.app
+          codesign -d --entitlements - --xml "$REL" 2>/dev/null | plutil -p - | tee build/screenshots/release-entitlements.txt
+          codesign -dvv "$REL" 2>&1 | grep -E "flags|Identifier" | tee -a build/screenshots/release-entitlements.txt
+          grep -rlE "MediaRemote|_MRMediaRemote|SLS|CGS[A-Z]" "$REL/Contents/MacOS" && echo "private symbol found" && exit 1 || echo "no private framework symbols"
+
       - name: Export screenshots
         if: always()
         run: |
+          mkdir -p build/screenshots
           if [ -d build/Tests.xcresult ]; then
             xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/screenshots || true
             python3 scripts/name_screenshots.py build/screenshots || true
@@ -66,7 +85,7 @@ jobs:
           git fetch --depth 1 origin screenshots || true
           git worktree add -B screenshots /tmp/shots origin/screenshots 2>/dev/null || git worktree add --orphan -b screenshots /tmp/shots
           mkdir -p "/tmp/shots/$dest"
-          cp build/screenshots/*.png "/tmp/shots/$dest/" 2>/dev/null || true
+          cp build/screenshots/*.png build/screenshots/*.md build/screenshots/*.txt build/screenshots/*.log "/tmp/shots/$dest/" 2>/dev/null || true
           cp build/xcodebuild.log build/core-tests.log "/tmp/shots/$dest/" 2>/dev/null || true
           cd /tmp/shots
           git add -A

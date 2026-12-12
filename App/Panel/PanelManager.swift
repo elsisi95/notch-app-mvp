@@ -73,6 +73,7 @@ final class PanelManager {
 
     func openMain() { mainController?.open() }
     func toggleMain() { mainController?.toggle() }
+    func closeAll() { controllers.values.forEach { $0.close() } }
 
     private func updatePointerMonitor() {
         let needsMonitor = settings.displayMode == .pointerDisplay

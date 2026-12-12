@@ -19,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ScreenReader.simulateNotch = launch.simulateNotch
 
         state = AppState(store: SettingsStore(store: defaults))
+        if launch.showInFullScreen { state.settings.hideInFullScreen = false }
         media = MediaController()
         shelf = ShelfController(store: ShelfStore(store: defaults), limit: state.settings.shelfLimit)
         panels = PanelManager(settings: state.settings, media: media, shelf: shelf)
@@ -36,7 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             openSettings: { [weak self] in self?.showSettings() })
 
         if launch.isUITest {
-            media.startDemo()
+            media.startDemo(deniedPlayer: launch.deniedSpotify ? .spotify : nil)
             if launch.seedShelf { shelf.seedForUITests() }
         } else {
             media.start(enabledPlayers: state.settings.enabledPlayers)
@@ -45,7 +46,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         if launch.openPanel { panels.openMain() }
         if launch.showSettings { showSettings() }
+        if launch.fullScreenProbe { testSupport.openFullScreenProbe() }
+        if launch.stress { testSupport.runStress(panels: panels, shelf: shelf) }
     }
+
+    private let testSupport = UITestSupport()
 
     func applicationWillTerminate(_ notification: Notification) {
         shelf?.stopAccessingAll()
@@ -76,6 +81,10 @@ struct LaunchOptions {
     let seedShelf: Bool
     let simulateNotch: Bool
     let isHostingUnitTests: Bool
+    let showInFullScreen: Bool
+    let fullScreenProbe: Bool
+    let deniedSpotify: Bool
+    let stress: Bool
 
     init(arguments: [String], environment: [String: String]) {
         isUITest = arguments.contains("-UITest")
@@ -83,6 +92,10 @@ struct LaunchOptions {
         showSettings = arguments.contains("-UITestShowSettings")
         seedShelf = arguments.contains("-UITestSeedShelf")
         simulateNotch = arguments.contains("-SimulateNotch")
+        showInFullScreen = arguments.contains("-UITestShowInFullScreen")
+        fullScreenProbe = arguments.contains("-UITestFullScreenProbe")
+        deniedSpotify = arguments.contains("-UITestDeniedSpotify")
+        stress = arguments.contains("-UITestStress")
         isHostingUnitTests = environment["XCTestConfigurationFilePath"] != nil && !arguments.contains("-UITest")
     }
 

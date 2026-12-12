@@ -184,8 +184,14 @@ final class MediaController: ObservableObject {
 
     // MARK: - Demo mode for UI tests and screenshots (no Apple Events)
 
-    func startDemo() {
+    func startDemo(deniedPlayer: PlayerKind? = nil) {
         isDemo = true
+        if let deniedPlayer {
+            enabled = [deniedPlayer]
+            automation[deniedPlayer] = .denied
+            nowPlaying = nil
+            return
+        }
         enabled = [.appleMusic]
         nowPlaying = NowPlaying(player: .appleMusic, state: .playing, title: "Demo Song",
                                 artist: "Demo Artist", album: "Demo Album", duration: 215)

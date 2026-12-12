@@ -1,4 +1,5 @@
 import XCTest
+import CoreGraphics
 
 final class LintelUITests: XCTestCase {
     override func setUpWithError() throws {
@@ -76,6 +77,76 @@ final class LintelUITests: XCTestCase {
         fullScreen.click()
         XCTAssertEqual(toggleValue(fullScreen), 0)
         app.terminate()
+    }
+
+    func testPanelHidesInFullScreen() {
+        let app = launch(["-UITestFullScreenProbe"])
+        XCTAssertTrue(app.windows["Full Screen Probe"].waitForExistence(timeout: 10))
+        XCTAssertTrue(waitFor { self.panelIsOnScreen() }, "panel should be on screen before full screen")
+        XCTAssertTrue(waitFor(timeout: 12) { !self.panelIsOnScreen() }, "panel should leave the screen in full screen")
+        screenshot("07-fullscreen-hidden")
+        app.terminate()
+    }
+
+    func testPanelStaysInFullScreenWhenSettingIsOff() {
+        let app = launch(["-UITestFullScreenProbe", "-UITestShowInFullScreen"])
+        XCTAssertTrue(app.windows["Full Screen Probe"].waitForExistence(timeout: 10))
+        // Give the full-screen animation time to finish, then check the panel is still there.
+        Thread.sleep(forTimeInterval: 6)
+        XCTAssertTrue(panelIsOnScreen(), "panel should stay when hiding in full screen is off")
+        screenshot("08-fullscreen-shown")
+        app.terminate()
+    }
+
+    func testPermissionPromptWhenAutomationDenied() {
+        let app = launch(["-UITestOpenPanel", "-UITestDeniedSpotify"])
+        let prompt = app.descendants(matching: .any)["media-permission"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 10), "denied permission should show guidance")
+        XCTAssertTrue(app.buttons["media-open-automation"].exists)
+        screenshot("09-permission-denied")
+        app.terminate()
+    }
+
+    func testLaunchAtLoginToggleGivesFeedback() {
+        let app = launch(["-UITestShowSettings"])
+        let window = app.windows["Lintel Settings"]
+        XCTAssertTrue(window.waitForExistence(timeout: 10))
+        let login = window.descendants(matching: .any)["settings-login"]
+        XCTAssertTrue(login.waitForExistence(timeout: 5))
+        login.click()
+        Thread.sleep(forTimeInterval: 1)
+        let enabled = toggleValue(login) == 1
+        let message = window.staticTexts.containing(NSPredicate(format: "value CONTAINS[c] %@ OR label CONTAINS[c] %@",
+                                                                "Login Items", "Login Items")).count
+            + window.staticTexts.containing(NSPredicate(format: "value BEGINSWITH %@ OR label BEGINSWITH %@",
+                                                        "Couldn't", "Couldn't")).count
+        XCTContext.runActivity(named: "launch at login result: enabled=\(enabled) messages=\(message)") { _ in }
+        XCTAssertTrue(enabled || message > 0, "toggle should either turn on or explain why not")
+        screenshot("10-launch-at-login", element: window)
+        if enabled { login.click() }
+        app.terminate()
+    }
+
+    /// True when a Lintel window at status-bar level is on screen. Window owner names are readable
+    /// without Screen Recording permission.
+    private func panelIsOnScreen() -> Bool {
+        let level = Int(CGWindowLevelForKey(.statusWindow))
+        guard let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] else {
+            return false
+        }
+        return list.contains { info in
+            (info[kCGWindowOwnerName as String] as? String) == "Lintel"
+                && (info[kCGWindowLayer as String] as? Int) == level
+        }
+    }
+
+    private func waitFor(timeout: TimeInterval = 8, _ condition: @escaping () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if condition() { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+        }
+        return condition()
     }
 
     private func text(of element: XCUIElement) -> String {
