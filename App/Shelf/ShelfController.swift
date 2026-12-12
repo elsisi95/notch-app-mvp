@@ -145,9 +145,16 @@ final class ShelfController: ObservableObject {
         if refreshed { store.save(shelf) }
     }
 
+    /// Re-resolves every item, so files moved or renamed since the last look follow their new place.
+    func refresh() {
+        rebuildEntries()
+    }
+
     private func resolve(_ item: ShelfItem) -> (URL?, Data?) {
         if let url = accessing[item.id] {
-            return (FileManager.default.fileExists(atPath: url.path) ? url : nil, nil)
+            if FileManager.default.fileExists(atPath: url.path) { return (url, nil) }
+            // The file moved or was deleted: let the bookmark find it again.
+            stopAccessing(item.id)
         }
         var stale = false
         guard let url = try? URL(resolvingBookmarkData: item.bookmark, options: [.withSecurityScope],

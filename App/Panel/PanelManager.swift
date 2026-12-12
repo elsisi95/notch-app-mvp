@@ -10,6 +10,7 @@ final class PanelManager {
     private let media: MediaController
     private let shelf: ShelfController
     private var screenObserver: NSObjectProtocol?
+    private var wakeObserver: NSObjectProtocol?
     private var pointerMonitor: Any?
     private var clickOutsideMonitor: Any?
     private var lastPointerScreen: UInt32?
@@ -23,6 +24,14 @@ final class PanelManager {
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
                 self?.reload()
             }
+        // After sleep, displays can come back with new frames or IDs; rebuild the panels once.
+        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                    self?.reload()
+                    self?.fullScreen.check()
+                }
+            }
         fullScreen.ignoredWindows = { [weak self] in
             Set(self?.controllers.values.map(\.windowNumber) ?? [])
         }
@@ -33,6 +42,7 @@ final class PanelManager {
 
     deinit {
         if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
+        if let wakeObserver { NSWorkspace.shared.notificationCenter.removeObserver(wakeObserver) }
         if let pointerMonitor { NSEvent.removeMonitor(pointerMonitor) }
         if let clickOutsideMonitor { NSEvent.removeMonitor(clickOutsideMonitor) }
         fullScreen.stop()

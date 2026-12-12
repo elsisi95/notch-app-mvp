@@ -105,3 +105,25 @@ final class AppStateTests: XCTestCase {
         XCTAssertEqual(settings.enabledPlayers, [.appleMusic])
     }
 }
+
+final class ShelfMoveTests: XCTestCase {
+    func testMovedFileIsFoundAgainOnRefresh() throws {
+        let defaults = UserDefaults(suiteName: "tests.\(UUID().uuidString)")!
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let original = folder.appendingPathComponent("move-me.txt")
+        try Data("hello".utf8).write(to: original)
+
+        let shelf = ShelfController(store: ShelfStore(store: defaults), limit: 10)
+        XCTAssertEqual(shelf.add(urls: [original]), 1)
+        let moved = folder.appendingPathComponent("moved.txt")
+        try FileManager.default.moveItem(at: original, to: moved)
+
+        shelf.refresh()
+        XCTAssertEqual(shelf.entries.count, 1)
+        XCTAssertEqual(shelf.entries.first?.url?.lastPathComponent, "moved.txt",
+                       "the bookmark should follow a renamed file")
+        shelf.stopAccessingAll()
+    }
+}

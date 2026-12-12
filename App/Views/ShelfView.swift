@@ -54,6 +54,7 @@ struct ShelfView: View {
                 .accessibilityIdentifier("shelf-items")
             }
         }
+        .onAppear { shelf.refresh() }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
