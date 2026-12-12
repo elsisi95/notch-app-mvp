@@ -16,8 +16,12 @@ final class UITestSupport {
         probeWindow = window
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+        // Enter full screen after 4 s (so tests can see the panel first), leave it 8 s later.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
             window.toggleFullScreen(nil)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12) {
+            if window.styleMask.contains(.fullScreen) { window.toggleFullScreen(nil) }
         }
     }
 

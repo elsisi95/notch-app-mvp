@@ -79,14 +79,16 @@ final class LintelUITests: XCTestCase {
         app.terminate()
     }
 
-    func testPanelHidesInFullScreen() {
+    func testPanelHidesInFullScreenAndReturns() {
         let app = launch(["-UITestFullScreenProbe"])
         XCTAssertTrue(app.windows["Full Screen Probe"].waitForExistence(timeout: 10))
-        XCTAssertTrue(waitFor { self.panelIsOnScreen() }, "panel should be on screen before full screen")
-        let hidden = waitFor(timeout: 12) { !self.panelIsOnScreen() }
+        XCTAssertTrue(waitFor(timeout: 3) { self.panelIsOnScreen() }, "panel should be on screen before full screen")
+        let hidden = waitFor(timeout: 8) { !self.panelIsOnScreen() }
         attachWindowList("fullscreen-windows")
-        XCTAssertTrue(hidden, "panel should leave the screen in full screen")
         screenshot("07-fullscreen-hidden")
+        XCTAssertTrue(hidden, "panel should leave the screen in full screen")
+        XCTAssertTrue(waitFor(timeout: 10) { self.panelIsOnScreen() }, "panel should come back after full screen")
+        screenshot("07b-after-fullscreen")
         app.terminate()
     }
 
@@ -94,7 +96,7 @@ final class LintelUITests: XCTestCase {
         let app = launch(["-UITestFullScreenProbe", "-UITestShowInFullScreen"])
         XCTAssertTrue(app.windows["Full Screen Probe"].waitForExistence(timeout: 10))
         // Give the full-screen animation time to finish, then check the panel is still there.
-        Thread.sleep(forTimeInterval: 6)
+        Thread.sleep(forTimeInterval: 8)
         XCTAssertTrue(panelIsOnScreen(), "panel should stay when hiding in full screen is off")
         screenshot("08-fullscreen-shown")
         app.terminate()

@@ -35,6 +35,7 @@ targets:
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSAppleEventsUsageDescription: Lintel shows what's playing in Music or Spotify and lets you play, pause and skip from the notch.
         NSHumanReadableCopyright: ""
+        ITSAppUsesNonExemptEncryption: false
     entitlements:
       path: App/Lintel.entitlements
       properties:
