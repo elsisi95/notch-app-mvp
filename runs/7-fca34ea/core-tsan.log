@@ -1,0 +1,150 @@
+[0/1] Planning build
+Building for debugging...
+[0/3] Write swift-version-1977FEB4D2752686.txt
+[2/10] Compiling NotchCore NowPlaying.swift
+[3/10] Compiling NotchCore AppSettings.swift
+[4/10] Compiling NotchCore DisplayPolicy.swift
+[5/10] Emitting module NotchCore
+[6/10] Compiling NotchCore HoverIntent.swift
+[7/10] Compiling NotchCore FullScreenDetector.swift
+[8/10] Compiling NotchCore Geometry.swift
+[9/11] Compiling NotchCore Shelf.swift
+[10/17] Emitting module NotchCoreTests
+[11/17] Compiling NotchCoreTests NowPlayingTests.swift
+[12/17] Compiling NotchCoreTests DisplayPolicyTests.swift
+[13/17] Compiling NotchCoreTests FullScreenDetectorTests.swift
+[14/17] Compiling NotchCoreTests HoverIntentTests.swift
+[15/17] Compiling NotchCoreTests GeometryTests.swift
+[16/18] Compiling NotchCoreTests ShelfAndSettingsTests.swift
+[17/20] Compiling NotchCorePackageTests runner.swift
+[18/20] Emitting module NotchCorePackageTests
+[18/20] Write Objects.LinkFileList
+[19/20] Linking NotchCorePackageTests
+Build complete! (1.52s)
+Test Suite 'All tests' started at 2026-12-12 17:57:24.428.
+Test Suite 'NotchCorePackageTests.xctest' started at 2026-12-12 17:57:24.429.
+Test Suite 'DisplayPolicyTests' started at 2026-12-12 17:57:24.429.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testAllDisplays]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testAllDisplays]' passed (0.001 seconds).
+Test Case '-[NotchCoreTests.DisplayPolicyTests testAllDisplaysNotchOnly]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testAllDisplaysNotchOnly]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.DisplayPolicyTests testBuiltInOnly]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testBuiltInOnly]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.DisplayPolicyTests testBuiltInOnlyFallsBackToMainWhenLidClosed]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testBuiltInOnlyFallsBackToMainWhenLidClosed]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.DisplayPolicyTests testNoScreens]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testNoScreens]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.DisplayPolicyTests testNotchOnlyOnMacWithoutNotchShowsNothing]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testNotchOnlyOnMacWithoutNotchShowsNothing]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.DisplayPolicyTests testPointerAtTopEdgeCounts]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testPointerAtTopEdgeCounts]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.DisplayPolicyTests testPointerDisplay]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testPointerDisplay]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.DisplayPolicyTests testPointerOffScreenFallsBackToFirst]' started.
+Test Case '-[NotchCoreTests.DisplayPolicyTests testPointerOffScreenFallsBackToFirst]' passed (0.000 seconds).
+Test Suite 'DisplayPolicyTests' passed at 2026-12-12 17:57:24.440.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.002 (0.010) seconds
+Test Suite 'FullScreenDetectorTests' started at 2026-12-12 17:57:24.440.
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testCoordinateConversion]' started.
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testCoordinateConversion]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testFullScreenBelowNotchNeedsMenuBarGone]' started.
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testFullScreenBelowNotchNeedsMenuBarGone]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testIgnoresOwnPanelsHiddenWindowsAndOtherLayers]' started.
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testIgnoresOwnPanelsHiddenWindowsAndOtherLayers]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testNoFullScreenOnNormalDesktop]' started.
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testNoFullScreenOnNormalDesktop]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testToleranceForRounding]' started.
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testToleranceForRounding]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testWindowCoveringWholeMonitorIsFullScreen]' started.
+Test Case '-[NotchCoreTests.FullScreenDetectorTests testWindowCoveringWholeMonitorIsFullScreen]' passed (0.000 seconds).
+Test Suite 'FullScreenDetectorTests' passed at 2026-12-12 17:57:24.442.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'GeometryTests' started at 2026-12-12 17:57:24.442.
+Test Case '-[NotchCoreTests.GeometryTests testCollapsedRectMatchesNotch]' started.
+Test Case '-[NotchCoreTests.GeometryTests testCollapsedRectMatchesNotch]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.GeometryTests testExpandedRectIsCentredAndHangsFromTop]' started.
+Test Case '-[NotchCoreTests.GeometryTests testExpandedRectIsCentredAndHangsFromTop]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.GeometryTests testExpandedRectOnSecondaryDisplayUsesItsOwnOrigin]' started.
+Test Case '-[NotchCoreTests.GeometryTests testExpandedRectOnSecondaryDisplayUsesItsOwnOrigin]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.GeometryTests testExpandedRectStaysOnSmallScreen]' started.
+Test Case '-[NotchCoreTests.GeometryTests testExpandedRectStaysOnSmallScreen]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.GeometryTests testNotchDetection]' started.
+Test Case '-[NotchCoreTests.GeometryTests testNotchDetection]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.GeometryTests testPillOnDisplayWithoutNotch]' started.
+Test Case '-[NotchCoreTests.GeometryTests testPillOnDisplayWithoutNotch]' passed (0.000 seconds).
+Test Suite 'GeometryTests' passed at 2026-12-12 17:57:24.444.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'HoverIntentTests' started at 2026-12-12 17:57:24.444.
+Test Case '-[NotchCoreTests.HoverIntentTests testBriefPassOverDoesNotOpen]' started.
+Test Case '-[NotchCoreTests.HoverIntentTests testBriefPassOverDoesNotOpen]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.HoverIntentTests testClickModeIgnoresHover]' started.
+Test Case '-[NotchCoreTests.HoverIntentTests testClickModeIgnoresHover]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.HoverIntentTests testClickWhilePendingOpensImmediately]' started.
+Test Case '-[NotchCoreTests.HoverIntentTests testClickWhilePendingOpensImmediately]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.HoverIntentTests testCloseIsDelayedAndCancelledByReentry]' started.
+Test Case '-[NotchCoreTests.HoverIntentTests testCloseIsDelayedAndCancelledByReentry]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.HoverIntentTests testDragOpensImmediatelyEvenInClickMode]' started.
+Test Case '-[NotchCoreTests.HoverIntentTests testDragOpensImmediatelyEvenInClickMode]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.HoverIntentTests testForceClose]' started.
+Test Case '-[NotchCoreTests.HoverIntentTests testForceClose]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.HoverIntentTests testHoverOpensOnlyAfterDelay]' started.
+Test Case '-[NotchCoreTests.HoverIntentTests testHoverOpensOnlyAfterDelay]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.HoverIntentTests testNegativeDelaysClampToZero]' started.
+Test Case '-[NotchCoreTests.HoverIntentTests testNegativeDelaysClampToZero]' passed (0.000 seconds).
+Test Suite 'HoverIntentTests' passed at 2026-12-12 17:57:24.446.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'NowPlayingTests' started at 2026-12-12 17:57:24.446.
+Test Case '-[NotchCoreTests.NowPlayingTests testAutomationStatusMapping]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testAutomationStatusMapping]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testFastForwardingCountsAsPlaying]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testFastForwardingCountsAsPlaying]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testInsecureArtworkURLIsIgnored]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testInsecureArtworkURLIsIgnored]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testParseMusicScriptOutput]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testParseMusicScriptOutput]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testParseNotifications]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testParseNotifications]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testParseSpotifyScriptOutput]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testParseSpotifyScriptOutput]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testScriptsTargetBundleIDsAndNeverLaunchByName]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testScriptsTargetBundleIDsAndNeverLaunchByName]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testSelectorPrefersPlaying]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testSelectorPrefersPlaying]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testSelectorUsesRecencyWhenBothPaused]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testSelectorUsesRecencyWhenBothPaused]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testStoppedAndGarbage]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testStoppedAndGarbage]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.NowPlayingTests testTrackKeyChangesWithTrack]' started.
+Test Case '-[NotchCoreTests.NowPlayingTests testTrackKeyChangesWithTrack]' passed (0.000 seconds).
+Test Suite 'NowPlayingTests' passed at 2026-12-12 17:57:24.450.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+Test Suite 'SettingsTests' started at 2026-12-12 17:57:24.450.
+Test Case '-[NotchCoreTests.SettingsTests testDefaults]' started.
+Test Case '-[NotchCoreTests.SettingsTests testDefaults]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.SettingsTests testMissingAndUnknownValuesFallBackToDefaults]' started.
+Test Case '-[NotchCoreTests.SettingsTests testMissingAndUnknownValuesFallBackToDefaults]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.SettingsTests testRoundTrip]' started.
+Test Case '-[NotchCoreTests.SettingsTests testRoundTrip]' passed (0.000 seconds).
+Test Suite 'SettingsTests' passed at 2026-12-12 17:57:24.452.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ShelfTests' started at 2026-12-12 17:57:24.452.
+Test Case '-[NotchCoreTests.ShelfTests testAddNewestFirstAndDedupe]' started.
+Test Case '-[NotchCoreTests.ShelfTests testAddNewestFirstAndDedupe]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.ShelfTests testCorruptDataLoadsEmpty]' started.
+Test Case '-[NotchCoreTests.ShelfTests testCorruptDataLoadsEmpty]' passed (0.006 seconds).
+Test Case '-[NotchCoreTests.ShelfTests testLimitDropsOldest]' started.
+Test Case '-[NotchCoreTests.ShelfTests testLimitDropsOldest]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.ShelfTests testLoweringLimitTrims]' started.
+Test Case '-[NotchCoreTests.ShelfTests testLoweringLimitTrims]' passed (0.000 seconds).
+Test Case '-[NotchCoreTests.ShelfTests testRemoveAndPersist]' started.
+Test Case '-[NotchCoreTests.ShelfTests testRemoveAndPersist]' passed (0.001 seconds).
+Test Suite 'ShelfTests' passed at 2026-12-12 17:57:24.460.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'NotchCorePackageTests.xctest' passed at 2026-12-12 17:57:24.460.
+	 Executed 48 tests, with 0 failures (0 unexpected) in 0.015 (0.030) seconds
+Test Suite 'All tests' passed at 2026-12-12 17:57:24.460.
+	 Executed 48 tests, with 0 failures (0 unexpected) in 0.015 (0.032) seconds
+◇ Test run started.
+↳ Testing Library Version: 1501
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

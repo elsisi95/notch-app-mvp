@@ -1,0 +1,7 @@
+Window Server	layer 2147483630	924,114,17,23
+AutomationModeUI	layer 1000	0,0,1024,768
+Lintel	layer 0	0,0,1024,44
+Lintel	layer 0	0,0,1024,768
+Dock	layer -2147483622	0,0,1024,768
+Dock	layer -2147483624	0,0,1024,768
+Window Server	layer -2147483626	0,0,1024,768
