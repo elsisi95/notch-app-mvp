@@ -32,8 +32,8 @@ final class LintelUITests: XCTestCase {
         let app = launch(["-UITestOpenPanel"])
         let title = app.staticTexts["media-title"]
         XCTAssertTrue(title.waitForExistence(timeout: 10), "media title should show")
-        XCTAssertEqual(title.label, "Demo Song")
-        XCTAssertEqual(app.staticTexts["media-artist"].label, "Demo Artist")
+        XCTAssertEqual(text(of: title), "Demo Song")
+        XCTAssertEqual(text(of: app.staticTexts["media-artist"]), "Demo Artist")
         screenshot("02-expanded-media")
 
         let playPause = app.buttons["media-playpause"]
@@ -78,6 +78,11 @@ final class LintelUITests: XCTestCase {
         app.terminate()
     }
 
+    private func text(of element: XCUIElement) -> String {
+        if !element.label.isEmpty { return element.label }
+        return element.value as? String ?? ""
+    }
+
     private func toggleValue(_ element: XCUIElement) -> Int? {
         if let number = element.value as? NSNumber { return number.intValue }
         if let string = element.value as? String { return Int(string) }
@@ -85,7 +90,7 @@ final class LintelUITests: XCTestCase {
     }
 
     private func waitForLabel(_ element: XCUIElement, _ label: String, timeout: TimeInterval = 5) -> Bool {
-        let predicate = NSPredicate(format: "label == %@", label)
+        let predicate = NSPredicate(format: "label == %@ OR value == %@", label, label)
         let expectation = XCTNSPredicateExpectation(predicate: predicate, object: element)
         return XCTWaiter.wait(for: [expectation], timeout: timeout) == .completed
     }

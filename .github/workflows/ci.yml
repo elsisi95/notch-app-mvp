@@ -7,6 +7,9 @@ on:
       - "docs/**"
       - "**.md"
 
+permissions:
+  contents: write
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -50,7 +53,25 @@ jobs:
         run: |
           if [ -d build/Tests.xcresult ]; then
             xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/screenshots || true
+            python3 scripts/name_screenshots.py build/screenshots || true
           fi
+
+      - name: Publish screenshots to the screenshots branch
+        if: always()
+        run: |
+          [ -d build/screenshots ] || exit 0
+          dest="runs/${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git fetch --depth 1 origin screenshots || true
+          git worktree add -B screenshots /tmp/shots origin/screenshots 2>/dev/null || git worktree add --orphan -b screenshots /tmp/shots
+          mkdir -p "/tmp/shots/$dest"
+          cp build/screenshots/*.png "/tmp/shots/$dest/" 2>/dev/null || true
+          cp build/xcodebuild.log build/core-tests.log "/tmp/shots/$dest/" 2>/dev/null || true
+          cd /tmp/shots
+          git add -A
+          git commit -qm "Screenshots for run ${GITHUB_RUN_NUMBER}" || exit 0
+          git push -q origin screenshots
 
       - name: Upload results
         if: always()
