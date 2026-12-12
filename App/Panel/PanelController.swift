@@ -15,6 +15,8 @@ final class PanelController {
     private var pendingCheck: DispatchWorkItem?
     private var pendingCollapse: DispatchWorkItem?
     private let collapseAnimationTime: TimeInterval = 0.28
+    /// True while a full-screen app covers this display and the user wants the panel out of the way.
+    private(set) var isHiddenForFullScreen = false
 
     init(screen: ScreenInfo, settings: AppSettings, media: MediaController, shelf: ShelfController,
          openSettings: @escaping () -> Void) {
@@ -52,11 +54,25 @@ final class PanelController {
         panel.collectionBehavior = NotchPanel.collectionBehavior(hideInFullScreen: settings.hideInFullScreen)
         let frame = hover.isOpen ? NotchGeometry.expandedRect(for: screen) : NotchGeometry.collapsedRect(for: screen)
         panel.setFrame(frame, display: true)
-        panel.orderFrontRegardless()
+        if !isHiddenForFullScreen { panel.orderFrontRegardless() }
+    }
+
+    var windowNumber: Int { panel.windowNumber }
+
+    /// Hides the panel while a full-screen app covers this display, and brings it back afterwards.
+    func setHiddenForFullScreen(_ hidden: Bool) {
+        guard hidden != isHiddenForFullScreen else { return }
+        isHiddenForFullScreen = hidden
+        if hidden {
+            close()
+            panel.orderOut(nil)
+        } else {
+            panel.orderFrontRegardless()
+        }
     }
 
     func open() {
-        guard !hover.isOpen else { return }
+        guard !hover.isOpen, !isHiddenForFullScreen else { return }
         handle { $0.clicked(at: Self.now) }
     }
 
@@ -65,7 +81,10 @@ final class PanelController {
         apply(effect)
     }
 
-    func toggle() { handle { $0.clicked(at: Self.now) } }
+    func toggle() {
+        guard !isHiddenForFullScreen else { return }
+        handle { $0.clicked(at: Self.now) }
+    }
 
     func teardown() {
         pendingCheck?.cancel()

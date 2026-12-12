@@ -83,7 +83,9 @@ final class LintelUITests: XCTestCase {
         let app = launch(["-UITestFullScreenProbe"])
         XCTAssertTrue(app.windows["Full Screen Probe"].waitForExistence(timeout: 10))
         XCTAssertTrue(waitFor { self.panelIsOnScreen() }, "panel should be on screen before full screen")
-        XCTAssertTrue(waitFor(timeout: 12) { !self.panelIsOnScreen() }, "panel should leave the screen in full screen")
+        let hidden = waitFor(timeout: 12) { !self.panelIsOnScreen() }
+        attachWindowList("fullscreen-windows")
+        XCTAssertTrue(hidden, "panel should leave the screen in full screen")
         screenshot("07-fullscreen-hidden")
         app.terminate()
     }
@@ -102,7 +104,8 @@ final class LintelUITests: XCTestCase {
         let app = launch(["-UITestOpenPanel", "-UITestDeniedSpotify"])
         let prompt = app.descendants(matching: .any)["media-permission"]
         XCTAssertTrue(prompt.waitForExistence(timeout: 10), "denied permission should show guidance")
-        XCTAssertTrue(app.buttons["media-open-automation"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["media-open-automation"].waitForExistence(timeout: 3),
+                      "the prompt should offer a way to open System Settings")
         screenshot("09-permission-denied")
         app.terminate()
     }
@@ -129,6 +132,22 @@ final class LintelUITests: XCTestCase {
 
     /// True when a Lintel window at status-bar level is on screen. Window owner names are readable
     /// without Screen Recording permission.
+    /// Saves the public window list (owner, layer, bounds; no titles) as evidence for the full-screen tests.
+    private func attachWindowList(_ name: String) {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+        let lines = list.map { info -> String in
+            let owner = info[kCGWindowOwnerName as String] as? String ?? "?"
+            let layer = info[kCGWindowLayer as String] as? Int ?? 0
+            let bounds = info[kCGWindowBounds as String] as? [String: Any] ?? [:]
+            let b = ["X", "Y", "Width", "Height"].map { "\(bounds[$0] ?? "?")" }.joined(separator: ",")
+            return "\(owner)\tlayer \(layer)\t\(b)"
+        }
+        let attachment = XCTAttachment(string: lines.joined(separator: "\n"))
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     private func panelIsOnScreen() -> Bool {
         let level = Int(CGWindowLevelForKey(.statusWindow))
         guard let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] else {

@@ -13,6 +13,7 @@ final class PanelManager {
     private var pointerMonitor: Any?
     private var clickOutsideMonitor: Any?
     private var lastPointerScreen: UInt32?
+    private let fullScreen = FullScreenWatcher()
 
     init(settings: AppSettings, media: MediaController, shelf: ShelfController) {
         self.settings = settings
@@ -22,13 +23,19 @@ final class PanelManager {
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
                 self?.reload()
             }
+        fullScreen.ignoredWindows = { [weak self] in
+            Set(self?.controllers.values.map(\.windowNumber) ?? [])
+        }
+        fullScreen.onChange = { [weak self] _ in self?.applyFullScreen() }
         updatePointerMonitor()
+        updateFullScreenWatcher()
     }
 
     deinit {
         if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
         if let pointerMonitor { NSEvent.removeMonitor(pointerMonitor) }
         if let clickOutsideMonitor { NSEvent.removeMonitor(clickOutsideMonitor) }
+        fullScreen.stop()
     }
 
     var panelCount: Int { controllers.count }
@@ -37,6 +44,24 @@ final class PanelManager {
         self.settings = settings
         updatePointerMonitor()
         reload()
+        updateFullScreenWatcher()
+    }
+
+    private func updateFullScreenWatcher() {
+        if settings.hideInFullScreen {
+            fullScreen.start()
+        } else {
+            fullScreen.stop()
+        }
+        applyFullScreen()
+    }
+
+    private func applyFullScreen() {
+        let covered = settings.hideInFullScreen ? fullScreen.fullScreenDisplays : []
+        for (id, controller) in controllers {
+            controller.setHiddenForFullScreen(covered.contains(id))
+        }
+        updateClickOutsideMonitor()
     }
 
     func reload() {
@@ -59,7 +84,7 @@ final class PanelManager {
                 controllers[info.id] = controller
             }
         }
-        updateClickOutsideMonitor()
+        applyFullScreen()
     }
 
     /// The panel on the display with the pointer, else any panel.

@@ -105,6 +105,7 @@ struct MediaView: View {
                 .accessibilityIdentifier("media-open-automation")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("media-permission")
     }
 }
