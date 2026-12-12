@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Core unit tests
+        run: |
+          mkdir -p build
+          set -o pipefail
+          swift test --package-path Packages/NotchCore 2>&1 | tee build/core-tests.log
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build, unit tests and UI tests
+        run: |
+          set +e
+          xcodebuild test \
+            -project Lintel.xcodeproj -scheme Lintel \
+            -destination 'platform=macOS' \
+            -resultBundlePath build/Tests.xcresult \
+            > build/xcodebuild.log 2>&1
+          status=$?
+          grep -E "error:|warning: .*(deprecated|never|unused)|Test Case .*(passed|failed)|Executed|\*\* TEST" build/xcodebuild.log | tail -150
+          exit $status
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          if [ -d build/Tests.xcresult ]; then
+            xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/screenshots || true
+          fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          retention-days: 14
+          path: |
+            build/screenshots
+            build/xcodebuild.log
+            build/core-tests.log

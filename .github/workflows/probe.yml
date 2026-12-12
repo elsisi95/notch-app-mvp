@@ -1,9 +1,0 @@
-name: probe
-on: [push, workflow_dispatch]
-jobs:
-  probe:
-    runs-on: macos-15
-    timeout-minutes: 10
-    steps:
-      - run: sw_vers; xcodebuild -version; ls /Applications | grep -i xcode
-      - run: sdef /System/Applications/Music.app | grep -i 'access-group' | sort -u | head -40 || true
