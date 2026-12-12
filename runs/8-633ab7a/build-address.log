@@ -1,0 +1,735 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild build -project Lintel.xcodeproj -scheme Lintel -configuration Debug -enableAddressSanitizer YES -derivedDataPath build/san-address
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  NotchCore: /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:605bd1c4a039458c378848c74754586ebec9f10f, name:My Mac }
+{ platform:macOS, arch:x86_64, id:605bd1c4a039458c378848c74754586ebec9f10f, name:My Mac }
+{ platform:macOS, name:Any Mac }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'Lintel' in project 'Lintel'
+        ➜ Explicit dependency on target 'NotchCore' in project 'NotchCore'
+    Target 'NotchCore' in project 'NotchCore'
+        ➜ Explicit dependency on target 'NotchCore' in project 'NotchCore'
+    Target 'NotchCore' in project 'NotchCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 8d694f26dac837af85fe2fe10808053b
+Build description path: /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/XCBuildData/8d694f26dac837af85fe2fe10808053b.xcbuilddata
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-create-build-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products
+
+CreateBuildDirectory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-create-build-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-create-build-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug
+
+CreateBuildDirectory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-create-build-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-create-build-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel-d4920604db793f02adb9bdebc34f175a-VFS/all-product-headers.yaml
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel-d4920604db793f02adb9bdebc34f175a-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-create-build-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+CreateBuildDirectory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-create-build-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftFileList (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftConstValuesFileList (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.LinkFileList (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore_const_extract_protocols.json (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-OutputFileMap.json (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.modulemap (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.DependencyStaticMetadataFileList (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.DependencyMetadataFileList (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftFileList (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftConstValuesFileList (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.LinkFileList (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.LinkFileList
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/GeneratedModuleMaps/NotchCore.modulemap /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.modulemap (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.modulemap /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/GeneratedModuleMaps
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_const_extract_protocols.json (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-OutputFileMap.json (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.hmap (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.hmap
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.DependencyStaticMetadataFileList (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.DependencyMetadataFileList (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-project-headers.hmap (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-own-target-headers.hmap (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-generated-files.hmap (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-all-target-headers.hmap (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-all-non-framework-target-headers.hmap (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-DebugDylibPath-normal-arm64.txt (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-DebugDylibInstallName-normal-arm64.txt (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources/Entitlements.plist (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    write-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources/Entitlements.plist
+
+MkDir /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /bin/mkdir -p /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS
+
+MkDir /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /bin/mkdir -p /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks
+
+MkDir /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /bin/mkdir -p /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents
+
+MkDir /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /bin/mkdir -p /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app
+
+SwiftDriver NotchCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name NotchCore -Onone -enforce-exclusivity\=checked @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -Xfrontend -serialize-debugging-options -sanitize\=address -enable-testing -index-store-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Session.modulevalidation -package-name notchcore -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore_const_extract_protocols.json -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/include -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-Swift.h -working-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ptrauth-BRQMBH0QQI1F2KNL490B26U1P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stdbool-ARTZDC2WJ106JF4Z3XGC69ERK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_SwiftConcurrencyShims-1S5Z8AIMGS1TKDT0L6P0YNU2P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/SwiftShims-3X7V96S7HE22S0I602C11JF4I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ptrcheck-EVMCVZOM6SW8VPAZ3LTJCEWXY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_float-81PS37CX1YOJJLWI14FCC20UW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stddef-3SPVD97HN0AARBPATIT7R376U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_AvailabilityInternal-C30UGWT10M6ZXMBE43GW7BRA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stdarg-EQYSY62M86W2JPTKR2GHHAP4C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_DarwinFoundation1-A6J63SOH4VOGY9218JPXVXS1F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_limits-4IA4EOFGAZ1BZLTQJ5KGKU116.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_DarwinFoundation2-B1YZ80SK3205TMZJHNAF75PGW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stdint-9MC905U185V2XDG2FK1A3XG45.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/sys_types-7NDF2USML7FI6QYST8ML74MU6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_DarwinFoundation3-7YLTUXG41TX6OW0QF6GZ3CVVZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/libDER-20BKY0HC0I0WHSJM4DAXFOSN8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_inttypes-9YBIWYA5ZDV38QJ3YFA4BUXCN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Darwin-64389US95LBR1V0LVLK961CKO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/libkern-17DTGDLM0NRDLLHYAD5KAXIGF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/MachO-434UB6P5L9IN0SQ2SUCFYM65.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/launch-487YZUO3SIXI251ORDC5LIEF0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ObjectiveC-1DMM5SJ02PT0L0F6XFJH9HQ7W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/os_object-DOKVM1QJG310VD675EJ2SC5M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/os_workgroup-9H9O7O9PN7JI0ARWOL7BJIFB1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Dispatch-2XF4PHHFH49MHYXQL0LLUX0P2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/XPC-AZ97B3HGLF3URTB3DQDJVJ56U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreFoundation-BMCXVED75RL9RJ04041OO0I5H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/IOKit-CTTEMO0PVXEKJTT0XMSWNZ3R0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Security-429WSY0LUYFMV6ZVADAQHRPWS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CFNetwork-381JMG3VXMX3GAT1T7CO7HPML.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreGraphics-CD6GLFRQR5D0LLZC2BK1LWDMO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/DiskArbitration-8ABQBGCW2TBTFUY7C2GXS2SU9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreServices-56UT0XJM0M5KU83EO0IE2I1AK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Foundation-44GQJH9BK7SPV0HLBEB7TZOXK.pcm
+
+SwiftCompile normal arm64 Compiling\ FullScreenDetector.swift,\ Geometry.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/FullScreenDetector.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/Geometry.swift (in target 'NotchCore' from project 'NotchCore')
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/FullScreenDetector.swift (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/Geometry.swift (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ NotchCore (in target 'NotchCore' from project 'NotchCore')
+
+EmitSwiftModule normal arm64 (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ HoverIntent.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/HoverIntent.swift (in target 'NotchCore' from project 'NotchCore')
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/HoverIntent.swift (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ AppSettings.swift,\ DisplayPolicy.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/AppSettings.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/DisplayPolicy.swift (in target 'NotchCore' from project 'NotchCore')
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/AppSettings.swift (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/DisplayPolicy.swift (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ NowPlaying.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/NowPlaying.swift (in target 'NotchCore' from project 'NotchCore')
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/NowPlaying.swift (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Shelf.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/Shelf.swift (in target 'NotchCore' from project 'NotchCore')
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore/Sources/NotchCore/Shelf.swift (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for NotchCore (in target 'NotchCore' from project 'NotchCore')
+
+SwiftDriver\ Compilation\ Requirements NotchCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name NotchCore -Onone -enforce-exclusivity\=checked @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -Xfrontend -serialize-debugging-options -sanitize\=address -enable-testing -index-store-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Session.modulevalidation -package-name notchcore -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore_const_extract_protocols.json -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/include -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-Swift.h -working-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppSettings.swift, DisplayPolicy.swift (in target 'NotchCore' from project 'NotchCore')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/GeneratedModuleMaps/NotchCore-Swift.h /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-Swift.h (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-Swift.h -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/GeneratedModuleMaps/NotchCore-Swift.h
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftmodule (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftmodule /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.swiftmodule/arm64-apple-macos.swiftdoc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftdoc (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftdoc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.swiftmodule/arm64-apple-macos.abi.json /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.abi.json (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.abi.json /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftsourceinfo (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftsourceinfo /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling HoverIntent.swift (in target 'NotchCore' from project 'NotchCore')
+
+ProcessProductPackaging /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Lintel.entitlements /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.app.xcent (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.app-sandbox" = 1;
+    "com.apple.security.automation.apple-events" = 1;
+    "com.apple.security.files.bookmarks.app-scope" = 1;
+    "com.apple.security.files.user-selected.read-write" = 1;
+    "com.apple.security.get-task-allow" = 1;
+    "com.apple.security.network.client" = 1;
+    "com.apple.security.scripting-targets" =     {
+        "com.apple.Music" =         (
+            "com.apple.Music.playback",
+            "com.apple.Music.library.read"
+        );
+    };
+    "com.apple.security.temporary-exception.apple-events" =     (
+        "com.spotify.client"
+    );
+}
+    
+    builtin-productPackagingUtility /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Lintel.entitlements -entitlements -format xml -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.app.xcent
+
+ProcessProductPackagingDER /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.app.xcent /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.app.xcent.der (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /usr/bin/derq query -f xml -i /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.app.xcent -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.app.xcent.der --raw
+
+SwiftDriver Lintel normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lintel -Onone -enforce-exclusivity\=checked @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -Xfrontend -serialize-debugging-options -sanitize\=address -enable-testing -index-store-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-generated-files.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-own-target-headers.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel-d4920604db793f02adb9bdebc34f175a-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-project-headers.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/include -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-Swift.h -working-directory /Users/runner/work/notch-app-mvp/notch-app-mvp -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks/libclang_rt.asan_osx_dynamic.dylib /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/lib/darwin/libclang_rt.asan_osx_dynamic.dylib (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/lib/darwin/libclang_rt.asan_osx_dynamic.dylib /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks
+
+SwiftDriverJobDiscovery normal arm64 Compiling FullScreenDetector.swift, Geometry.swift (in target 'NotchCore' from project 'NotchCore')
+
+CodeSign /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks/libclang_rt.asan_osx_dynamic.dylib (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks/libclang_rt.asan_osx_dynamic.dylib
+/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks/libclang_rt.asan_osx_dynamic.dylib: replacing existing signature
+
+SwiftDriverJobDiscovery normal arm64 Compiling Shelf.swift (in target 'NotchCore' from project 'NotchCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling NowPlaying.swift (in target 'NotchCore' from project 'NotchCore')
+
+SwiftDriver\ Compilation NotchCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name NotchCore -Onone -enforce-exclusivity\=checked @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -Xfrontend -serialize-debugging-options -sanitize\=address -enable-testing -index-store-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Session.modulevalidation -package-name notchcore -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore_const_extract_protocols.json -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/include -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-Swift.h -working-directory /Users/runner/work/notch-app-mvp/notch-app-mvp/Lintel.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.o normal (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -r -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -L/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -iframework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore_dependency_info.dat -fobjc-link-runtime -fsanitize\=address -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftmodule @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-linker-args.resp -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.o
+
+ExtractAppIntentsMetadata (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.kjiYTy/Metal.xctoolchain --module-name NotchCore --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk --xcode-version 17C529 --platform-family macOS --deployment-target 14.0 --bundle-identifier notchcore.NotchCore --output /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.appintents --target-triple arm64-apple-macos14.0 --binary-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.o --dependency-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore_dependency_info.dat --stringsdata-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftFileList --metadata-file-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/NotchCore.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal/arm64/NotchCore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-12 18:02:09.473 appintentsmetadataprocessor[9757:32471] Starting appintentsmetadataprocessor export
+2026-12-12 18:02:09.562 appintentsmetadataprocessor[9757:32471] Extracted no relevant App Intents symbols, skipping writing output
+
+RegisterExecutionPolicyException /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.o (in target 'NotchCore' from project 'NotchCore')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp/Packages/NotchCore
+    builtin-RegisterExecutionPolicyException /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/NotchCore.o
+
+ProcessInfoPlistFile /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Info.plist /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Info.plist (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-infoPlistUtility /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/PkgInfo -expandbuildsettings -platform macosx -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Info.plist
+
+Ld /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/__preview.dylib normal (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -install_name @rpath/Lintel.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/__preview.dylib
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stddef-36DMUWOHSDAEUJ1TPRICQPFUB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/DeveloperToolsSupport-8EDK4389HNWXZVUPH7WK47V68.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_SwiftConcurrencyShims-DLF7ITQGTTUZYXM2ZM691303N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ptrauth-15E6BINC7IKEJR5H61SY61SIB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_float-65JKWUAU23K0XD4Y0EKJF4VCN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stdarg-6N67X7RAXXGKY5HA9LLXMS4P8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/SwiftShims-1QY4BKGWBUGWF61ES1PMNJAYS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stdbool-9NAOL06TZWIPHC72UW3INVZXC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_AvailabilityInternal-DR2VL2Z3COFCPWQO7AF7S9FWW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ptrcheck-3TGCMW1UYM9I4RPCT2T4C1BDD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_DarwinFoundation1-3UHQBDS9LJMBBQVZTPS21J96B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_limits-812U15DLNFWQOJGH9FLFQRGDB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_DarwinFoundation2-E5LBQLKV67N1MDNVIFUEUACWN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_tgmath-6XRI14XDEPA7LVJDRVFZWEDII.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stdint-38B64WPWJOYRDVEQPWXVJWVCW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/sys_types-AAOAO916RBI5LH5RHNUXFU2ZE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_stdatomic-3J5C15U86ND8YAS1OAEAS4A04.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/libDER-5IBDOIS2O0S4TJAILJWZJJ9IW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/OpenGL-BLFVFTVG4VZBWFK8W9UYD1K28.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_DarwinFoundation3-EIJEKPOMO8STII3DZQJ9FISMW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_intrinsics-1MPAJLFEGJ8X51U9Y6VWFR2GV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/_Builtin_inttypes-3Q25D6X0TQJ9KKRV6CLGSZUXZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Darwin-6KH9L0LRC5QY7IZZ1FJ7987F0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/simd-1I7GR2S3BGOINQWOVM0X2JKJ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/libkern-5N5GRJEMBUBZKFDZ40Z3Q3SHP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/launch-1BUAMVEDKIYWV6NDXFGW35CIB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CUPS-AI7YCJZ2539ARCXI4R97KM695.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/MachO-7OSAI9HHPN8IJNIOY2N7QSQYW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ObjectiveC-4AGJ71Z2AP9ZCMN23G1L1M4XK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Spatial-ECU466DJKENXW54ZM59S2R22P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/os_object-1J2HRSPEOAOJFBVNDFPD5IX9J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/os_workgroup-4R6RDEKN508OOU2R5X6YMY5C6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Dispatch-EVOTJQEB601YTTNJ1YXM0EBRM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreFoundation-6UBBZPGCZ9MQME1PZC8OYH1FA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/XPC-8107TKRP672GRR5PZU2Q7AGFB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/os-EFABI004332DP0FVVWDR4OZT5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CFNetwork-9IZFLG58BQU9LH6D79PTF0RKK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Security-8QF1S9ZFIT333HTLNZ7YJ0U5K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/IOKit-743V2AMSYUUA76AL0M18FEAG0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ColorSync-BQABLKSOZ7A2L60KHZ6OV7R0C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreGraphics-9Y8WR7APRN9T5NNHVCNNO86X0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/DiskArbitration-7ZQD1PC6FX0RL9XAOQ8MVDDLD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreServices-3YBO35UXXRSEXNV0MLLSOIBIL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreText-3J5KD6W6N00BMWGIXB85DOMCW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ImageIO-CX1HPNBDM61AIKWCF08KDX80L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Foundation-9UE43EMXJAL7BIBP1JC8HVN4Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Symbols-CQ11D5BTQUJNEI00PZQCG0LNZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/IOSurface-ENZDTL0PSZJKM0BHDHRH5NN6K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/DataDetection-EJW2Y1EV1YMTEPYPQ9W3ZNMBF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/OSLog-AAF78LYQ1VVZK00DY80CO32DU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreData-26K5ZHGS478K4PSLBGO8GFEXH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/UniformTypeIdentifiers-AASTTIMZO5N7WGWALSFU8NHKT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ServiceManagement-EAIT67ILT1VS6S798NPFCN3X5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Accessibility-1W5ONRGSC5TOLOLW6TALFYRV4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreTransferable-DLI8EOXMY9KFNNLRN9W6R06C5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Metal-61952RXO1Z2GDE0YML9FEWMZT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/ApplicationServices-1ABAEDN0PQO4YS6Q8REFP8R3X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreVideo-BOWT591IZ1D2NB63INM3C9GMM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/CoreImage-7BPY6MD75CWFWSCKIUIWAMF6F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/QuartzCore-25BSRV3MCUK6DDWRI7DXC27RU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/SwiftUICore-5P38HZSYW7NCAA84DVT9S61EL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/AppKit-9QGNK80JC9NVURJNJKGB4GL7M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/SwiftUI-BRCAFFVF03HQ6IMJ4MDONPV1K.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Lintel (in target 'Lintel' from project 'Lintel')
+
+EmitSwiftModule normal arm64 (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 Compiling\ StatusItemController.swift,\ UITestSupport.swift,\ main.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/StatusItemController.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/UITestSupport.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/main.swift (in target 'Lintel' from project 'Lintel')
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/StatusItemController.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/UITestSupport.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/main.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 Compiling\ PanelController.swift,\ PanelManager.swift,\ PanelModel.swift,\ ScreenReader.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Panel/PanelController.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Panel/PanelManager.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Panel/PanelModel.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/ScreenReader.swift (in target 'Lintel' from project 'Lintel')
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Panel/PanelController.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Panel/PanelManager.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Panel/PanelModel.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/ScreenReader.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 Compiling\ MediaController.swift,\ MediaView.swift,\ NotchPanel.swift,\ NotchRootView.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Media/MediaController.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Views/MediaView.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Panel/NotchPanel.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Views/NotchRootView.swift (in target 'Lintel' from project 'Lintel')
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Media/MediaController.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Views/MediaView.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Panel/NotchPanel.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Views/NotchRootView.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 Compiling\ ScriptRunner.swift,\ SettingsView.swift,\ ShelfController.swift,\ ShelfView.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Media/ScriptRunner.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Views/SettingsView.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Shelf/ShelfController.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Views/ShelfView.swift (in target 'Lintel' from project 'Lintel')
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Media/ScriptRunner.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Views/SettingsView.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Shelf/ShelfController.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/Views/ShelfView.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift,\ AppState.swift,\ FullScreenWatcher.swift,\ LaunchAtLogin.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/AppDelegate.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/AppState.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/FullScreenWatcher.swift /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/LaunchAtLogin.swift (in target 'Lintel' from project 'Lintel')
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/AppDelegate.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/AppState.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/FullScreenWatcher.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftCompile normal arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/App/System/LaunchAtLogin.swift (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Lintel (in target 'Lintel' from project 'Lintel')
+
+SwiftDriver\ Compilation\ Requirements Lintel normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lintel -Onone -enforce-exclusivity\=checked @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -Xfrontend -serialize-debugging-options -sanitize\=address -enable-testing -index-store-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-generated-files.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-own-target-headers.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel-d4920604db793f02adb9bdebc34f175a-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-project-headers.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/include -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-Swift.h -working-directory /Users/runner/work/notch-app-mvp/notch-app-mvp -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling StatusItemController.swift, UITestSupport.swift, main.swift (in target 'Lintel' from project 'Lintel')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift, AppState.swift, FullScreenWatcher.swift, LaunchAtLogin.swift (in target 'Lintel' from project 'Lintel')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources/Lintel-Swift.h /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-Swift.h (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-Swift.h -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources/Lintel-Swift.h
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftmodule (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftmodule /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.swiftmodule/arm64-apple-macos.swiftdoc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftdoc (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftdoc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.swiftmodule/arm64-apple-macos.abi.json /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.abi.json (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.abi.json /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftsourceinfo (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftsourceinfo /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling PanelController.swift, PanelManager.swift, PanelModel.swift, ScreenReader.swift (in target 'Lintel' from project 'Lintel')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ScriptRunner.swift, SettingsView.swift, ShelfController.swift, ShelfView.swift (in target 'Lintel' from project 'Lintel')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MediaController.swift, MediaView.swift, NotchPanel.swift, NotchRootView.swift (in target 'Lintel' from project 'Lintel')
+
+SwiftDriver\ Compilation Lintel normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lintel -Onone -enforce-exclusivity\=checked @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos14.0 -g -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -Xfrontend -serialize-debugging-options -sanitize\=address -enable-testing -index-store-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks -F /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/SDKStatCaches.noindex/macosx26.2-25C58-dc75598d0054f22ec865fa860f139d723a7ae8a47380b252078bfe6190e59ef2.sdkstatcache -output-file-map /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-generated-files.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-own-target-headers.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel-d4920604db793f02adb9bdebc34f175a-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-project-headers.hmap -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/include -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-Swift.h -working-directory /Users/runner/work/notch-app-mvp/notch-app-mvp -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel.debug.dylib normal (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -filelist /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.LinkFileList -install_name @rpath/Lintel.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_dependency_info.dat -fobjc-link-runtime -fsanitize\=address -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel.swiftmodule @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel-linker-args.resp -Wl,-no_warn_duplicate_libraries -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel.debug.dylib -Xlinker -add_ast_path -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore.swiftmodule @/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/NotchCore.build/Debug/NotchCore.build/Objects-normal-asan/arm64/NotchCore-linker-args.resp
+
+ConstructStubExecutorLinkFileList /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-ExecutorLinkFileList-normal-arm64.txt (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    construct-stub-executor-link-file-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel.debug.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Lintel' from project 'Lintel')
+
+Ld /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel normal (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -debug_variant -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel
+
+ExtractAppIntentsMetadata (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.kjiYTy/Metal.xctoolchain --module-name Lintel --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk --xcode-version 17C529 --platform-family macOS --deployment-target 14.0 --bundle-identifier com.example.lintel --output /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Resources --target-triple arm64-apple-macos14.0 --binary-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel --dependency-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/Lintel_dependency_info.dat --stringsdata-file /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal-asan/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftFileList --metadata-file-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Objects-normal/arm64/Lintel.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-12 18:02:14.211 appintentsmetadataprocessor[10077:33219] Starting appintentsmetadataprocessor export
+2026-12-12 18:02:14.213 appintentsmetadataprocessor[10077:33219] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel.debug.dylib --scan-folder /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks --scan-folder /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/PlugIns --scan-folder /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.kjiYTy/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+CodeSign /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel.debug.dylib (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/Lintel.debug.dylib
+
+CodeSign /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/__preview.dylib (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app/Contents/MacOS/__preview.dylib
+
+CodeSign /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Intermediates.noindex/Lintel.build/Debug/Lintel.build/Lintel.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app
+
+RegisterExecutionPolicyException /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-RegisterExecutionPolicyException /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app
+
+Validate /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    builtin-validationUtility /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /usr/bin/touch -c /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app
+
+RegisterWithLaunchServices /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app (in target 'Lintel' from project 'Lintel')
+    cd /Users/runner/work/notch-app-mvp/notch-app-mvp
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/runner/work/notch-app-mvp/notch-app-mvp/build/san-address/Build/Products/Debug/Lintel.app
+
+** BUILD SUCCEEDED **
+

@@ -1,0 +1,25 @@
+Process:         Lintel [9155]
+Path:            /Users/USER/*/Lintel.app/Contents/MacOS/Lintel
+Load Address:    0x104828000
+Identifier:      com.example.lintel
+Version:         0.1.0 (1)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  bash [6825]
+Target Type:     live task
+
+Date/Time:       2026-12-12 18:02:01.075 +0000
+Launch Time:     2026-12-12 18:01:44.025 +0000
+OS Version:      macOS 15.8.3 (24H241)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         16.4M
+Physical footprint (peak):  16.7M
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0
+Process 9155: 28773 nodes malloced for 4847 KB
+Process 9155: 0 leaks for 0 total leaked bytes.
+
