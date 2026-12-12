@@ -1,0 +1,25 @@
+Process:         Lintel [7613]
+Path:            /Users/USER/*/Lintel.app/Contents/MacOS/Lintel
+Load Address:    0x1024f4000
+Identifier:      com.example.lintel
+Version:         0.1.0 (1)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  bash [5172]
+Target Type:     live task
+
+Date/Time:       2026-12-12 17:50:25.515 +0000
+Launch Time:     2026-12-12 17:50:08.491 +0000
+OS Version:      macOS 15.8.3 (24H241)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         15.8M
+Physical footprint (peak):  16.2M
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0
+Process 7613: 28681 nodes malloced for 4840 KB
+Process 7613: 0 leaks for 0 total leaked bytes.
+
