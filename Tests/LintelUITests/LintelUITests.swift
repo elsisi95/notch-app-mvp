@@ -83,11 +83,14 @@ final class LintelUITests: XCTestCase {
         let app = launch(["-UITestFullScreenProbe"])
         XCTAssertTrue(app.windows["Full Screen Probe"].waitForExistence(timeout: 10))
         XCTAssertTrue(waitFor(timeout: 3) { self.panelIsOnScreen() }, "panel should be on screen before full screen")
+        XCTAssertTrue(panelIsDrawnAtTopCentre(), "panel should be drawn before full screen")
         let hidden = waitFor(timeout: 8) { !self.panelIsOnScreen() }
         attachWindowList("fullscreen-windows")
         screenshot("07-fullscreen-hidden")
         XCTAssertTrue(hidden, "panel should leave the screen in full screen")
         XCTAssertTrue(waitFor(timeout: 10) { self.panelIsOnScreen() }, "panel should come back after full screen")
+        XCTAssertTrue(waitFor(timeout: 5) { self.panelIsDrawnAtTopCentre() },
+                      "the returned panel should actually be drawn, not just listed")
         screenshot("07b-after-fullscreen")
         app.terminate()
     }
@@ -148,6 +151,21 @@ final class LintelUITests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+
+    /// Samples the screen just below the top edge at the centre, where the collapsed (simulated notch)
+    /// panel draws solid black over the light menu bar.
+    private func panelIsDrawnAtTopCentre() -> Bool {
+        let image = XCUIScreen.main.screenshot().image
+        guard let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil),
+              let data = cg.dataProvider?.data, let bytes = CFDataGetBytePtr(data) else { return false }
+        let scale = CGFloat(cg.width) / image.size.width
+        let x = cg.width / 2
+        let y = Int(8 * scale)
+        let bpp = cg.bitsPerPixel / 8
+        let offset = y * cg.bytesPerRow + x * bpp
+        let brightness = (Int(bytes[offset]) + Int(bytes[offset + 1]) + Int(bytes[offset + 2])) / 3
+        return brightness < 60
     }
 
     private func panelIsOnScreen() -> Bool {

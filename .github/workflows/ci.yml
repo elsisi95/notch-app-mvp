@@ -56,6 +56,10 @@ jobs:
           [ -n "$APP" ] || { echo "app not built"; exit 1; }
           scripts/measure.sh "$APP" build/screenshots
 
+      - name: Sanitizers (address, thread)
+        if: success() || failure()
+        run: scripts/sanitizers.sh build/screenshots
+
       - name: Release build and entitlements
         if: success() || failure()
         run: |
