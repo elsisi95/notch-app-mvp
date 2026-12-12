@@ -39,3 +39,6 @@ CI runs on a virtual Mac with one 1024 x 768 display, no notch, no music apps si
 - [ ] Sleep overnight, wake: panel still in place and working.
 - [ ] Activity Monitor: ~0% CPU and stable memory after an hour idle with music paused, and while music plays.
 - [ ] macOS 14, 15 and 26 if possible.
+
+## Getting a build onto your Mac without Xcode
+Each green CI run uploads `Lintel-test-build` (a zipped, unsigned Release build) on its run page under Actions. Unzip it and move Lintel to Applications. Because it isn't signed with your developer certificate yet, macOS blocks the first open: go to System Settings > Privacy & Security and choose Open Anyway. Signed TestFlight builds replace this once the developer account exists.

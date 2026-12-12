@@ -106,3 +106,15 @@ jobs:
             build/screenshots
             build/xcodebuild.log
             build/core-tests.log
+
+      - name: Zip the Release app for testing on a real Mac
+        if: success()
+        run: ditto -c -k --keepParent build/DerivedData/Build/Products/Release/Lintel.app build/Lintel-test-build.zip
+
+      - name: Upload the test build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lintel-test-build
+          retention-days: 14
+          path: build/Lintel-test-build.zip
