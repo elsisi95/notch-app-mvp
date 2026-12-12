@@ -1,0 +1,19 @@
+{
+  "com.apple.security.app-sandbox" => 1
+  "com.apple.security.automation.apple-events" => 1
+  "com.apple.security.files.bookmarks.app-scope" => 1
+  "com.apple.security.files.user-selected.read-write" => 1
+  "com.apple.security.network.client" => 1
+  "com.apple.security.scripting-targets" => {
+    "com.apple.Music" => [
+      0 => "com.apple.Music.playback"
+      1 => "com.apple.Music.library.read"
+    ]
+  }
+  "com.apple.security.temporary-exception.apple-events" => [
+    0 => "com.spotify.client"
+  ]
+}
+Identifier=com.example.lintel
+CodeDirectory v=20500 size=8531 flags=0x10002(adhoc,runtime) hashes=256+7 location=embedded
+TeamIdentifier=not set
